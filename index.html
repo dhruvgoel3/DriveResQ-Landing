@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DriveResQ: roadside assistance app by Dhruv Goel</title>
+<meta name="description" content="DriveResQ connects stranded drivers with verified mechanics within 20 km. A Flutter and Firebase project with driver, mechanic and admin dashboards.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DriveResQ: roadside help, from breakdown to bill">
+<meta property="og:description" content="One Flutter codebase, three dashboards: driver, mechanic and admin.">
+<meta property="og:image" content="img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="36" height="36">DriveResQ</a>
+  <nav aria-label="Main">
+    <a href="#rescue">The rescue</a>
+    <a href="#dashboards">Dashboards</a>
+    <a href="#features">Features</a>
+    <a href="#build">How it’s built</a>
+    <a href="#screens">Screens</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-text wrap">
+    <h1>Roadside help, from breakdown to bill.</h1>
+    <div>
+      <p>DriveResQ connects a stranded driver with a verified mechanic within 20 km. The travel fee is fixed up front, the mechanic is live on the map, and the job closes only with the driver’s code.</p>
+      <p class="actions"><a class="btn" href="#rescue">Follow a rescue</a><a class="link" href="#dashboards">See the three dashboards</a></p>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="road" aria-hidden="true"></div>
+    <figure class="browser"><img src="img/admin-dashboard.webp" width="1600" height="875" alt="Admin web portal showing mechanic and driver verification counts" fetchpriority="high"><figcaption>Admin, on the web</figcaption></figure>
+    <figure class="phone p-left"><img src="img/driver-home.webp" width="640" height="1323" alt="Driver home screen with a Request Roadside Rescue button"><figcaption>Driver</figcaption></figure>
+    <figure class="phone p-right"><img src="img/active-job.webp" width="640" height="1323" alt="Mechanic screen for an accepted job with call, chat, navigate and complete buttons"><figcaption>Mechanic</figcaption></figure>
+  </div>
+</section>
+
+<section class="section wrap" id="rescue">
+  <div class="head">
+    <h2>One flat tyre, seen from both phones</h2>
+    <p>These screens come from a real test run on two Android phones. Step through it to see what the driver and the mechanic each see at the same point in the job.</p>
+  </div>
+  <div class="rescue">
+    <div class="steps" role="tablist" aria-label="Stages of a rescue" aria-orientation="vertical"></div>
+    <div class="pair" id="pair" role="tabpanel" aria-live="polite">
+      <figure class="phone"><figcaption></figcaption><img width="640" height="1323" alt=""></figure>
+      <figure class="phone"><figcaption></figcaption><img width="640" height="1323" alt=""></figure>
+    </div>
+  </div>
+  <noscript><p>Turn on JavaScript to step through the rescue, or see every screen further down the page.</p></noscript>
+</section>
+
+<section class="dash" id="dashboards">
+  <div class="wrap">
+    <div class="head">
+      <h2>Three dashboards, one codebase</h2>
+      <p>Each role signs in to its own app. All three are built from the same Flutter project and stay in step through live Firestore data.</p>
+    </div>
+    <div class="roles">
+      <article class="role driver">
+        <div class="role-text">
+          <h3>Driver dashboard</h3>
+          <p>Built for someone standing next to a car that won’t start.</p>
+          <ul>
+            <li>Request help by picking a problem, from flat tyre to key lockout</li>
+            <li>Browse nearby mechanics on a map or a list</li>
+            <li>Track the mechanic, chat, call and trigger SOS</li>
+            <li>Get the receipt and rate the job</li>
+          </ul>
+        </div>
+        <div class="shots"><img src="img/driver-home.webp" width="640" height="1323" loading="lazy" alt="Driver home screen"><img src="img/driver-help.webp" width="640" height="1323" loading="lazy" alt="Driver issue picker with the ResQ AI assistant and mechanic radar"></div>
+      </article>
+      <article class="role mechanic">
+        <div class="role-text">
+          <h3>Mechanic dashboard</h3>
+          <p>A live queue of nearby work, sorted by distance.</p>
+          <ul>
+            <li>Six-step onboarding with ID documents and bank details</li>
+            <li>See open requests within 20 km as they arrive</li>
+            <li>Call, chat, send a price quote and navigate</li>
+            <li>Bill the job, share the invoice and settle platform dues</li>
+          </ul>
+        </div>
+        <div class="shots"><img src="img/nearby-requests.webp" width="640" height="1323" loading="lazy" alt="Mechanic queue showing one flat tyre request nearby"><img src="img/job-summary.webp" width="640" height="1323" loading="lazy" alt="Mechanic job summary with services performed and labour charges"></div>
+      </article>
+      <article class="role admin">
+        <div class="role-text">
+          <h3>Admin dashboard</h3>
+          <p>A web portal that decides who gets to be a mechanic.</p>
+          <ul>
+            <li>Review personal, professional, document, bank and availability details</li>
+            <li>Approve, or reject with a reason the applicant can see</li>
+            <li>Separate queues for mechanics and drivers</li>
+            <li>Daily counts and a log of every decision</li>
+          </ul>
+        </div>
+        <img class="wide" src="img/admin-dashboard.webp" width="1600" height="875" loading="lazy" alt="Admin dashboard with totals, pending queues and quick actions">
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="features">
+  <div class="head">
+    <h2>The parts that make it trustworthy</h2>
+    <p>Finding a mechanic is only half the problem. These features cover price, proof and safety.</p>
+  </div>
+  <div class="fee">
+    <div>
+      <h3>The travel fee is known before anyone moves</h3>
+      <p>₹50 base plus ₹20 per kilometre, locked when the mechanic accepts. Parts and labour are added after inspection and itemised on the invoice.</p>
+      <label for="km">Distance to the mechanic: <output id="kmOut" for="km">6 km</output></label>
+      <input id="km" type="range" min="0" max="20" step="1" value="6">
+    </div>
+    <p class="sum" aria-live="polite"><span id="feeParts">₹50 + 6 × ₹20</span><strong id="feeOut">₹170</strong></p>
+  </div>
+  <div class="dues">
+    <div class="dues-shots"><img src="img/platform-dues.webp" width="640" height="1323" loading="lazy" alt="Platform dues screen with fifty rupees outstanding"><img src="img/razorpay.webp" width="640" height="1323" loading="lazy" alt="Razorpay processing a dues payment"></div>
+    <div>
+      <h3>Commission that collects itself</h3>
+      <p>Drivers pay mechanics in cash. The platform takes 10% of labour only, never parts or travel.</p>
+      <p>When a cash job closes, a Cloud Function records the due and pauses the mechanic’s account. Paying through Razorpay lifts the pause. The payment signature is checked on the server, so the secret key never reaches the phone.</p>
+    </div>
+  </div>
+  <dl class="list">
+    <div><dt>Safety SOS</dt><dd>Three shakes or one tap starts a five-second countdown, then prepares WhatsApp alerts with a live location link for emergency contacts.</dd></div>
+    <div><dt>Six-digit completion code</dt><dd>Only the driver holds it. The mechanic gets five attempts, so closing a job needs the driver’s say.</dd></div>
+    <div><dt>Chat with price quotes</dt><dd>Text, photos and voice notes, plus quote cards the driver can accept or decline.</dd></div>
+    <div><dt>ResQ AI assistant</dt><dd>Answers questions about symptoms and gives safe roadside guidance while the driver waits.</dd></div>
+    <div><dt>PDF invoices</dt><dd>Services, parts, labour and travel, generated on the phone and ready to share.</dd></div>
+    <div><dt>Two-way ratings</dt><dd>Drivers rate mechanics and mechanics rate drivers, with averages updated in a transaction.</dd></div>
+    <div><dt>Push notifications</dt><dd>Sent by Cloud Functions, so key updates arrive even when the app is closed.</dd></div>
+    <div><dt>Works on patchy networks</dt><dd>Offline cache, connection checks and retry prompts throughout.</dd></div>
+  </dl>
+</section>
+
+<section class="build" id="build">
+  <div class="wrap">
+    <div class="head">
+      <h2>How it’s built</h2>
+      <p>There is no custom server. The app talks to Firebase directly, and Cloud Functions handle push notifications, commission and payment checks.</p>
+    </div>
+    <div class="arch" role="img" aria-label="Architecture: driver app, mechanic app and admin portal share one Flutter codebase, which connects to Firebase. Cloud Functions connect Firebase to messaging and Razorpay.">
+      <div class="layer"><h3>Flutter app</h3><ul><li>Driver app</li><li>Mechanic app</li><li>Admin portal</li></ul><p>GetX views, controllers, bindings and services</p></div>
+      <div class="layer"><h3>Firebase</h3><ul><li>Phone OTP sign-in</li><li>Cloud Firestore</li><li>Cloud Storage</li></ul><p>Live listeners keep every screen current</p></div>
+      <div class="layer"><h3>Cloud Functions</h3><ul><li>Push notifications</li><li>Commission ledger</li><li>Payment verification</li></ul><p>Node.js, triggered by database events</p></div>
+      <div class="layer"><h3>Outside services</h3><ul><li>Google Maps</li><li>Razorpay</li><li>OpenAI</li></ul><p>Maps, dues payments and assistant replies</p></div>
+    </div>
+    <h3 class="sub">Problems worth solving</h3>
+    <div class="problems">
+      <div><h4>Firestore can’t search by radius</h4><p>The query narrows requests to a band of latitude about 22 km either side. The phone then measures the exact distance, keeps those within 20 km and sorts them.</p></div>
+      <div><h4>Proving the mechanic turned up</h4><p>Approval generates a secure random code on the driver’s side. Entering it is the only way to reach the billing screen.</p></div>
+      <div><h4>An SOS that’s hard to set off by accident</h4><p>Gravity is subtracted from the accelerometer reading. It takes three hard shakes in two seconds, and the countdown can be cancelled.</p></div>
+      <div><h4>Live location without draining the battery</h4><p>The mechanic’s phone sends an update only after moving 10 metres, and only while a job is active.</p></div>
+    </div>
+    <dl class="stack">
+      <div><dt>App</dt><dd>Flutter, Dart, GetX</dd></div>
+      <div><dt>Backend</dt><dd>Firestore, Firebase Auth, Storage, Cloud Messaging, Cloud Functions</dd></div>
+      <div><dt>Location</dt><dd>Google Maps, Geolocator, Geocoding</dd></div>
+      <div><dt>Payments</dt><dd>Razorpay with HMAC verification</dd></div>
+      <div><dt>Media and files</dt><dd>Voice recording, image picker, PDF, printing</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="screens">
+  <div class="wrap head">
+    <h2>The app, up close</h2>
+    <p>Captured from the running app with test accounts. Select one to enlarge it.</p>
+  </div>
+  <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="App screenshots"></div>
+</section>
+
+<section class="wrap next">
+  <h2>What comes next</h2>
+  <p>In-app payment for the full bill, road-based routes with traffic-aware arrival times, alerts limited to each mechanic’s service radius, and tighter database rules ahead of a public release.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Built by Dhruv Goel</h2>
+      <p>Flutter developer and B.Tech CSE student at MMDU. DriveResQ was my internship project at Karbizz Solution Private Limited.</p>
+    </div>
+    <a class="btn light" href="https://goeldhruv.vercel.app" rel="noopener">Visit my portfolio</a>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="Enlarged screenshot"><button type="button" id="close">Close</button><img alt=""><p></p></dialog>
+<script src="script.js" defer></script>
+</body>
+</html>
