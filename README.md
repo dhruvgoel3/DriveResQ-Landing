@@ -1,5 +1,7 @@
 # DriveResQ landing page
 
+Live at https://driveresq.vercel.app
+
 A static site (HTML, CSS, JavaScript) with no build step and no dependencies.
 
 - `index.html`: page content
@@ -9,5 +11,4 @@ A static site (HTML, CSS, JavaScript) with no build step and no dependencies.
 
 Preview locally: `python3 -m http.server 8080`, then open http://localhost:8080
 
-Deploy: run `npx vercel --prod` in this folder, or import the repo at vercel.com/new
-with framework preset "Other" and no build command.
+Deploy: push to `main` and Vercel publishes it automatically.
