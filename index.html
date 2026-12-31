@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DriveResQ: roadside assistance app by Dhruv Goel</title>
 <meta name="description" content="DriveResQ connects stranded drivers with verified mechanics within 20 km. A Flutter and Firebase project with driver, mechanic and admin dashboards.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1f1a5c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DriveResQ: roadside help, from breakdown to bill">
+<meta property="og:title" content="DriveResQ: stuck on the road? Get a mechanic, fast">
 <meta property="og:description" content="One Flutter codebase, three dashboards: driver, mechanic and admin.">
 <meta property="og:image" content="https://driveresq.vercel.app/img/og.png">
 <meta property="og:url" content="https://driveresq.vercel.app/">
@@ -33,18 +33,24 @@
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="hero-text wrap">
-    <h1>Roadside help, from breakdown to bill.</h1>
-    <div>
-      <p>DriveResQ connects a stranded driver with a verified mechanic within 20 km. The travel fee is fixed up front, the mechanic is live on the map, and the job closes only with the driver’s code.</p>
-      <p class="actions"><a class="btn" href="#rescue">Follow a rescue</a><a class="link" href="#dashboards">See the three dashboards</a></p>
+  <div class="sky" aria-hidden="true">
+    <svg class="hills" viewBox="0 0 1600 260" preserveAspectRatio="none"><path fill="#2b2475" d="M0 150 180 92 330 138 520 58 730 146 930 84 1120 142 1310 70 1470 128 1600 96V260H0Z"/><path fill="#17134a" d="M0 206 140 172 300 200 470 154 660 204 860 166 1040 206 1230 160 1420 204 1600 170V260H0Z"/></svg>
+  </div>
+  <div class="hero-in">
+    <div class="hero-text">
+      <h1>Stuck on the road? Get a mechanic, fast.</h1>
+      <p>DriveResQ connects drivers straight to verified mechanics within 20 km. See the travel fee first, watch help arrive on the map, and pay only for a job you’ve confirmed.</p>
+      <p class="actions"><a class="btn amber" href="#rescue">Follow a rescue</a><a class="btn ghost" href="#dashboards">See the three dashboards</a></p>
+    </div>
+    <div class="show">
+      <figure class="browser"><img src="img/admin-dashboard.webp" width="1600" height="875" alt="Admin web portal with verification counts"></figure>
+      <figure class="phone p-left"><img src="img/driver-home.webp" width="640" height="1323" alt="Driver home screen with a Request Roadside Rescue button" fetchpriority="high"></figure>
+      <figure class="phone p-right"><img src="img/active-job.webp" width="640" height="1323" alt="Mechanic screen for an accepted job with call, chat and navigate buttons"></figure>
     </div>
   </div>
-  <div class="stage">
-    <div class="road" aria-hidden="true"></div>
-    <figure class="browser"><img src="img/admin-dashboard.webp" width="1600" height="875" alt="Admin web portal showing mechanic and driver verification counts" fetchpriority="high"><figcaption>Admin, on the web</figcaption></figure>
-    <figure class="phone p-left"><img src="img/driver-home.webp" width="640" height="1323" alt="Driver home screen with a Request Roadside Rescue button"><figcaption>Driver</figcaption></figure>
-    <figure class="phone p-right"><img src="img/active-job.webp" width="640" height="1323" alt="Mechanic screen for an accepted job with call, chat, navigate and complete buttons"><figcaption>Mechanic</figcaption></figure>
+  <div class="road" aria-hidden="true">
+    <svg class="van" viewBox="0 0 230 112"><path fill="#ffd9a0" opacity=".28" d="M222 70 330 44V104L222 84Z"/><path fill="#fff" d="M10 20q0-10 10-10h118q8 0 13 6l28 34 32 9q9 3 9 12v19q0 6-6 6H16q-6 0-6-6Z"/><path fill="#f2a03d" d="M10 62h210v12H10Z"/><path fill="#2b2475" d="M130 22h8l26 30h-34Z"/><rect x="52" y="1" width="34" height="9" rx="4" fill="#f2a03d" class="beacon"/><path d="M42 48 66 24m-3-6a9 9 0 1 0 9 9" fill="none" stroke="#4f46e5" stroke-width="7" stroke-linecap="round"/><g fill="#0e0c2b"><circle cx="54" cy="94" r="17"/><circle cx="176" cy="94" r="17"/></g><g fill="#aaa6dc"><circle cx="54" cy="94" r="7"/><circle cx="176" cy="94" r="7"/></g></svg>
+    <svg class="car" viewBox="0 0 220 96"><path fill="#8f88ff" d="M8 56q2-12 16-14l28-4 28-26q6-6 15-6h42q10 0 17 7l25 26 24 6q11 3 11 14v14q0 7-7 7H15q-8 0-8-8Z"/><path fill="#17134a" d="M64 38 88 16q3-3 8-3h12v25Zm52-25h20q6 0 10 4l20 21h-50Z"/><g class="hazard" fill="#f2a03d"><rect x="7" y="50" width="13" height="9" rx="3"/><rect x="200" y="50" width="13" height="9" rx="3"/></g><g fill="#0e0c2b"><circle cx="52" cy="78" r="17"/><circle cx="166" cy="78" r="17"/></g><g fill="#aaa6dc"><circle cx="52" cy="78" r="7"/><circle cx="166" cy="78" r="7"/></g></svg>
   </div>
 </section>
 
@@ -192,11 +198,12 @@
 
 <footer>
   <div class="wrap">
-    <div>
-      <h2>Built by Dhruv Goel</h2>
-      <p>Flutter developer and B.Tech CSE student at MMDU. DriveResQ was my internship project at Karbizz Solution Private Limited.</p>
-    </div>
-    <a class="btn light" href="https://goeldhruv.vercel.app" rel="noopener">Visit my portfolio</a>
+    <h2>Why I built DriveResQ</h2>
+    <ol class="why">
+      <li><h3>Fast roadside assistance</h3><p>A breakdown shouldn’t mean calling around for a number. One request reaches mechanics who are already close by.</p></li>
+      <li><h3>Drivers and mechanics, connected directly</h3><p>No call centre in between. They agree the price, chat and call in the same app, and the driver sees the mechanic coming.</p></li>
+    </ol>
+    <div class="by"><p>Built by Dhruv Goel, Flutter developer</p><a class="btn light" href="https://goeldhruv.vercel.app" rel="noopener">Visit my portfolio</a></div>
   </div>
 </footer>
 
